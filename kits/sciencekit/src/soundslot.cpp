@@ -1,0 +1,34 @@
+// ---- Overview (plain English) ----
+// SoundSlot: one of the sound manager's 32 places for a playing sound (see
+// soundmanager.h). Only its constructor lives here.
+//
+// ScienceKit.exe (Creatures 1 applet "Science Kit"), queues 3 / 4 (Sound A / Sound B; queue 3 in the queue groups 1-3 prep,
+// 2026-12-13): ported from applets/healthkit refs/sound/soundslot_ref.cpp (read-only; there from applets/ownerskit's), every address
+// re-keyed by Health Kit -> Science Kit segment deltas and data map of archive/match/verify_ported_g1_3.py (Health Kit
+// HealthKit.exe 0x00408bc0..0x00408ecf -> 0x00401ec0, HealthKit.exe 0x00408f00..0x0040966f -> 0x004021d0, 0x00409670..0x004097ef -> 0x00402940,
+// 0x00409810..HealthKit.exe 0x004098af -> 0x00402ac0, 0x00409900..HealthKit.exe 0x00409ddf -> 0x00402b60, 0x00409eb0..0x00409f3f -> 0x00403040; vtables
+// 0x00412cc0 / 0x00412cd8 / 0x00412cf0 -> 0x00412310 / 0x00412328 / 0x00412340, CObject's 0x00412070 -> 0x004122c8, s_soundPath
+// 0x00416478 -> 0x004160c8, g_soundManager 0x00416274 -> 0x00416450, DSOUND #1 0x004107e0 -> 0x004109a4, CObject inline copies ->
+// 0x00401d10 (CWeightFont's file) / 0x00401aa0..0x00401ad0 (CScannerPage's file)), checked against this exe's bytes
+// (archive/logs/verify-ported-g1-3.log: all members identical, masked). Health Kit's extra members are not in this program; none was in this file. Owner's Kit's header follows (its addresses re-keyed).
+// OwnersKit.exe (Creatures 1 applet "Owner's Kit") reference bodies (queues 3 / 4 prep, 2026-12-06): copied from applets/breederskit
+// refs/sound/soundslot_ref.cpp (read-only), addresses re-keyed by archive/match/rekey_sound_g3.py (checked: archive/logs/verify-ported-g3.log;
+// all 24 members byte-identical to Breeder's Kit's modulo relocations / call targets). Breeder's Kit's header follows. ORIGINAL BUG / QUIRK notes: src/soundmanager.h.
+// BreedersKit.exe (Creatures 1 applet "Breeder's Kit") sound manager: SoundSlot, one of SoundManager's 32 playing slots (reconstruction).
+// Declarations: src/soundmanager.h (the 32 constructor calls of SoundManager::SoundManager are compiler-generated).
+#include <windows.h>
+#include "soundmanager.h"
+
+// RE_CLASS(SoundSlot)
+// RE_HOOK(SoundSlot, 0x00401fc0)
+
+// Constructor: an empty, unused slot.
+// 0x00401fc0
+SoundSlot::SoundSlot()
+{
+    buffer = NULL;
+    id = 0;
+    sample = NULL;
+    fadeStep = 0;
+    controlled = FALSE;
+}

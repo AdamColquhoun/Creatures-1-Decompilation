@@ -1,0 +1,17 @@
+dibpal
+toolole
+propsheet
+sprite
+scoresheet
+coverpage
+dibstatic
+phasedsprite
+scorekitapp
+registryhandler
+weightfont
+sample
+soundslot
+soundmanager
+dib
+scorepage
+sfcdispatch

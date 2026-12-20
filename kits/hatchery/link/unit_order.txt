@@ -1,0 +1,13 @@
+hatcheryapp
+aboutdlg
+toolole
+mainframe
+blitmap
+dibsurface
+hatcheryview
+sfcdispatch
+hatcherydoc
+registryhandler
+sample
+soundslot
+soundmanager

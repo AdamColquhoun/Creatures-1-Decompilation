@@ -1,0 +1,14 @@
+optionspage
+toolole
+observationapp
+aboutdlg
+observationdlg
+versiondlg
+palettebitmap
+coverpage
+overviewsheet
+registryhandler
+alertdlg
+detailspage
+sfcdispatch
+numedit

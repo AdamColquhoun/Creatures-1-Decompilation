@@ -1,0 +1,1 @@
+atoi strchr strncpy sprintf strstr fgetc fgets fopen fclose fseek ftell rand srand time ctime _itoa _strcmpi _open _close _fstat _exit _initterm _mbscmp _stricmp
