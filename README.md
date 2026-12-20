@@ -1,4 +1,4 @@
-# Creatures (1996): reconstructed source code
+# Creatures (1996): Reconstructed Source Code
 
 ![Creatures title screen](docs/title.png)
 
